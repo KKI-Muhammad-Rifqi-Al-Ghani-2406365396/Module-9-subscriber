@@ -14,3 +14,12 @@
      the second guest is the password of that username.
      localhost means the broker is running on the same computer as the publisher or subscriber program
      5672 is the port used by RabbitMQ for AMQP connections.
+
+![Simulation slow subscriber](./SlowSubscriber.png)
+![Simulation slow subscriber](./SlowSubscriber2.png)
+
+With publisher at least runned 5x.
+Running it 5 times sends 25 messages.
+With the slowdown, RabbitMQ temporarily keeps the remaining unprocessed messages in the queue.
+the queue total can be less than 25 if the subscriber has already processed some messages by the time the screenshot was taken.
+This shows that RabbitMQ can store messages when the producer publishes faster than the consumer can process.
